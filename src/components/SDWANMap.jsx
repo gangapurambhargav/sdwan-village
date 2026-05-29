@@ -274,6 +274,49 @@ export default function SDWANMap({ onNodeClick }) {
           />
         );
       })}
+
+      {/* ── Credits ── */}
+      <CreditsBar />
+    </div>
+  );
+}
+
+// ── Credits component ─────────────────────────────────────────────────────────
+function CreditsBar() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={`credits-bar ${open ? 'credits-bar--open' : ''}`}>
+      {/* Collapsed pill */}
+      <button className="credits-pill" onClick={() => setOpen((v) => !v)}>
+        <span className="credits-pill__dot" />
+        <span>Built by Bhargav Gangapuram</span>
+        <span className="credits-pill__arrow">{open ? '▾' : '▸'}</span>
+      </button>
+
+      {/* Expanded panel */}
+      {open && (
+        <div className="credits-panel">
+          <div className="credits-section">
+            <div className="credits-role">Design, Architecture & Build</div>
+            <div className="credits-name">Bhargav Gangapuram</div>
+            <div className="credits-detail">Took notes · Crafted prompts · Built frontend, backend & all integrations</div>
+          </div>
+
+          <div className="credits-divider" />
+
+          <div className="credits-section">
+            <div className="credits-role">Concepts & Knowledge Source</div>
+            <div className="credits-name">Arash Deljoo</div>
+            <div className="credits-detail">Learned all Cisco SD-WAN concepts from his teaching — OMP, DTLS, BFD, AAR, ZBFW, VPN segmentation, onboarding flows, and more</div>
+          </div>
+
+          <div className="credits-divider" />
+
+          <div className="credits-footer">
+            Cisco Catalyst SD-WAN Interactive Map &nbsp;·&nbsp; v1.0
+          </div>
+        </div>
+      )}
     </div>
   );
 }
